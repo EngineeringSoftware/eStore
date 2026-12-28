@@ -143,6 +143,16 @@ public class CompiledQueryTest {
 
     @CompileQuery
     @Test
+    void createSecondObjectWithSameLabel() throws EstoreException {
+        estore.query("CREATE (n:`RepeatedLabel` {name: 'Alice', age: 28}) RETURN n");
+        Table result = estore.query("CREATE (n:`RepeatedLabel` {name: 'Bob', age: 35}) RETURN n");
+        Object obj = result.get("n").get(0);
+        assertEquals("Bob", estore.getString(obj, "name"));
+        assertEquals(35, estore.getLong(obj, "age"));
+    }
+
+    @CompileQuery
+    @Test
     void deleteRelation() {
         assertSameAsInterpretedOnReference(
                 "MATCH (n:`org.estore.example.A`)-[r:b]->(m) DELETE r RETURN COUNT(n)",
