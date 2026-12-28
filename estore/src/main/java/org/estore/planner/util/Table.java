@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import org.estore.Estore;
 
 public class Table extends HashMap<String, ArrayList<Object>> {
     public Table(List<String> variables) {
@@ -180,9 +181,31 @@ public class Table extends HashMap<String, ArrayList<Object>> {
         for (int j = 0; j < this.getSize(); j++) {
             HashMap<String, Object> item = this.getAtIndex(j);
             for (int k = 0; k < headers.length; k++) {
-                data[j][k] = item.get(headers[k]) + "";
+                data[j][k] = format(item.get(headers[k]));
             }
         }
         return FlipTable.of(headers, data);
+    }
+
+    /** Objects without their own toString are shown with their label and properties. */
+    private static String format(Object value) {
+        String text = value + "";
+        if (value == null
+                || value.getClass().isArray()
+                || !text.equals(
+                        value.getClass().getName() + "@" + Integer.toHexString(value.hashCode()))) {
+            return text;
+        }
+        ClassInfo info = new Estore.LabelMap().putNew(value.getClass(), null);
+        List<String> properties = new ArrayList<String>();
+        for (String name : info.getPrimitiveFieldNames()) {
+            Object property = info.getPrimitiveField(name, null, value);
+            properties.add(
+                    name + ": " + (property instanceof String ? "\"" + property + "\"" : property));
+        }
+        String label = "(:" + value.getClass().getName();
+        return properties.isEmpty()
+                ? label + ")"
+                : label + " {" + String.join(", ", properties) + "})";
     }
 }

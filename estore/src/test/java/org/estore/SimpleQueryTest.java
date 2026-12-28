@@ -29,4 +29,16 @@ public class SimpleQueryTest {
         assertEquals(1, star.getSize());
         assertEquals(1, star.get("COUNT(*)").get(0));
     }
+
+    @Test
+    void printsNodeAndRelation() {
+        Table result = db.query("CREATE (n:`PrintedNode` {name: 'Alice'}) RETURN n");
+        assertTrue(result.toString().contains("(:PrintedNode {name: \"Alice\"})"));
+        assertEquals("[:next]", new EstoreEdge(null, null, "next").toString());
+    }
+
+    @Test
+    void rejectsSyntaxError() {
+        assertThrows(IllegalArgumentException.class, () -> db.query("MATCH (n RETURN n"));
+    }
 }

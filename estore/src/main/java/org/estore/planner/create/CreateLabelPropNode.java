@@ -95,20 +95,24 @@ public class CreateLabelPropNode extends LogicalPlan {
                         ClassHelper.createClass(
                                 className, packageName, fieldNames, fieldTypes, new Object[0]);
                 try {
-                    Object obj = estore.insert(klass);
-                    for (NodeProperty property : properties) {
-                        Field f = klass.getDeclaredField(property.getName());
-                        if (property.getType() == long.class) {
-                            f.setLong(obj, ((Long) property.getValue()));
-                        } else if (property.getType() == double.class) {
-                            f.setDouble(obj, ((Double) property.getValue()));
-                        } else if (property.getType() == String.class) {
-                            f.set(obj, property.getValue());
-                        }
-                    }
-                    labelObjects.add(obj);
+                    labelObjects.add(estore.insert(klass));
                 } catch (Exception e2) {
                     e2.printStackTrace();
+                }
+            }
+        }
+        for (Object obj : labelObjects) {
+            for (NodeProperty property : properties) {
+                try {
+                    Field f = obj.getClass().getDeclaredField(property.getName());
+                    if (property.getType() == long.class) {
+                        f.setLong(obj, ((Long) property.getValue()));
+                    } else if (property.getType() == double.class) {
+                        f.setDouble(obj, ((Double) property.getValue()));
+                    } else if (property.getType() == String.class) {
+                        f.set(obj, property.getValue());
+                    }
+                } catch (Exception ignored) {
                 }
             }
         }

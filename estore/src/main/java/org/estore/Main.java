@@ -35,13 +35,16 @@ public class Main {
                             out.println("Exited");
                             break;
                         }
-                        Table result = estore.query(query);
-                        if (result != null) {
-                            // print result on both server and client
-                            // result.print();
-                            out.println(result);
-                        } else {
-                            out.println("Result is null");
+                        try {
+                            Table result = estore.query(query);
+                            if (result != null) {
+                                out.println(result);
+                            } else {
+                                out.println("Result is null");
+                            }
+                        } catch (Throwable e) {
+                            e.printStackTrace();
+                            out.println("Error: " + e);
                         }
                     }
                 }
