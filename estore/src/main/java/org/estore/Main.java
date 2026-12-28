@@ -38,8 +38,6 @@ public class Main {
                         try {
                             Table result = estore.query(query);
                             if (result != null) {
-                                // print result on both server and client
-                                // result.print();
                                 out.println(result);
                             } else {
                                 out.println("Result is null");
