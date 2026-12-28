@@ -629,6 +629,9 @@ public class Estore implements Serializable {
         CommonTokenStream tokenStream = new CommonTokenStream(lexer);
         CypherParser parser = new CypherParser(tokenStream);
         ParseTree tree = parser.oC_Cypher();
+        if (parser.getNumberOfSyntaxErrors() > 0) {
+            throw new IllegalArgumentException("Syntax error in query: " + cQuery);
+        }
         long t2 = System.nanoTime();
         LogicalPlanBuilder builder = new LogicalPlanBuilder(this);
         LogicalPlan plan = ((LogicalPlan) builder.visit(tree));

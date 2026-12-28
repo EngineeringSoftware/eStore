@@ -36,4 +36,9 @@ public class SimpleQueryTest {
         assertTrue(result.toString().contains("(:PrintedNode {name: \"Alice\"})"));
         assertEquals("[:next]", new EstoreEdge(null, null, "next").toString());
     }
+
+    @Test
+    void rejectsSyntaxError() {
+        assertThrows(IllegalArgumentException.class, () -> db.query("MATCH (n RETURN n"));
+    }
 }
