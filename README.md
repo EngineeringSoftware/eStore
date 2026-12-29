@@ -20,21 +20,6 @@ programs.
 The demo video for ϵStore can be found at:
 <https://youtu.be/NA0PUo9nVwQ>.
 
-## Docker
-
-If you want to run in an isolated container, skip installing Java,
-Maven, and the other tools in Prerequisites. Docker installs those
-dependencies and ϵStore during the build. Start a shell with:
-
-```bash
-docker build -t estore .
-docker run --rm -it -p 1234:1234 estore
-```
-
-Port 1234 is mapped to the host. Inside the container, run
-`./s exec_estore` and query the server as described under Running the
-Application.
-
 ## Examples
 
 1. Capturing a Java object graph and querying it with Cypher-like syntax.
@@ -81,6 +66,21 @@ Application.
    `-[:friend]->` follows the `friend` field between captured `Person` objects
    and returns each matched pair. The loop casts those cells back to `Person`
    and prints the names.
+
+## Docker
+
+If you want to run in an isolated container, skip installing Java,
+Maven, and the other tools in Prerequisites. Docker installs those
+dependencies and ϵStore during the build. Start a shell with:
+
+```bash
+docker build -t estore .
+docker run --rm -it -p 1234:1234 estore
+```
+
+Port 1234 is mapped to the host. Inside the container, run
+`./s exec_estore` and query the server as described under Running the
+Application.
 
 ## Using ϵStore in a Maven Project
 
