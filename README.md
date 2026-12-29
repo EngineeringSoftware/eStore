@@ -17,6 +17,9 @@ is a table of references to objects on the heap, which users can
 manipulate the same way as any other object on the heap in their
 programs.
 
+The demo video for ϵStore can be found at:
+<https://youtu.be/NA0PUo9nVwQ>.
+
 ## Docker
 
 If you want to run in an isolated container, skip installing Java,
